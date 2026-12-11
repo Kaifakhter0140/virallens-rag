@@ -1,5 +1,6 @@
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+// Empty string means requests go to /api/... on the same origin,
+// and Next.js proxies them cleanly to Express (prevents third-party cookie blocking).
+export const API_URL = "";
 
 export interface User {
   id: string;

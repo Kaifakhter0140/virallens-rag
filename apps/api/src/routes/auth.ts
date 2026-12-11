@@ -21,7 +21,7 @@ function setAuthCookie(res: any, userId: string, email: string) {
   res.cookie(JWT_COOKIE_NAME, token, {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? "none" : "lax",
+    sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   });
 }
@@ -99,7 +99,7 @@ router.post("/logout", (_req, res) => {
   res.clearCookie(JWT_COOKIE_NAME, {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? "none" : "lax",
+    sameSite: "lax",
   });
   res.json({ ok: true });
 });
