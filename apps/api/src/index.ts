@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import { pool } from "./db";
 import authRoutes from "./routes/auth";
+import documentRoutes from "./routes/documents";
 
 dotenv.config();
 
@@ -13,13 +14,12 @@ const PORT = process.env.PORT || 4000;
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:3000",
-    credentials: true, // Required so cookies work between Next.js and Express
+    credentials: true,
   })
 );
 app.use(express.json());
 app.use(cookieParser());
 
-// Health check (also verifies Supabase connection)
 app.get("/api/health", async (_req, res) => {
   try {
     await pool.query("SELECT 1");
@@ -31,6 +31,20 @@ app.get("/api/health", async (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/documents", documentRoutes);
+
+// Friendly error handler for Multer (file too large / wrong file type)
+app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  if (err?.code === "LIMIT_FILE_SIZE") {
+    res.status(413).json({ error: "File is too large. Maximum size is 15 MB." });
+    return;
+  }
+  if (err?.message) {
+    res.status(400).json({ error: err.message });
+    return;
+  }
+  res.status(500).json({ error: "Unexpected server error." });
+});
 
 app.listen(PORT, () => {
   console.log(`API running on http://localhost:${PORT}`);
