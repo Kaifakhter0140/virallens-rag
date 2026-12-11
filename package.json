@@ -1,0 +1,13 @@
+{
+  "name": "docvault-rag",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix apps/api install && npm --prefix apps/web install",
+    "dev": "concurrently -n API,WEB -c cyan,yellow \"npm --prefix apps/api run dev\" \"npm --prefix apps/web run dev\"",
+    "build": "npm --prefix apps/api run build && npm --prefix apps/web run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
