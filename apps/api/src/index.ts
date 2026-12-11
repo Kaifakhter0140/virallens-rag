@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 import { pool } from "./db";
 import authRoutes from "./routes/auth";
 import documentRoutes from "./routes/documents";
-
+import chatRoutes from "./routes/chat";
 dotenv.config();
 
 const app = express();
@@ -32,6 +32,7 @@ app.get("/api/health", async (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Friendly error handler for Multer (file too large / wrong file type)
 app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
