@@ -3,7 +3,7 @@
 A full-stack, multi-tenant Retrieval-Augmented Generation (RAG) web application built from scratch in TypeScript (**Next.js + Tailwind CSS** frontend, **Express** backend, **PostgreSQL + `pgvector`** database, and **Google Gemini** models).
 
 - **Live Deployed App:** https://docvault-rag.vercel.app *(Note: the backend runs on Render's free tier, so the very first request after 15 minutes of inactivity may take ~30 seconds to wake up.)*
-- **Demo Video:** PASTE_YOUR_DEMO_VIDEO_LINK_HERE
+- **Demo Video:** https://drive.google.com/drive/folders/1qcpFVwICK1UoGFlPuZ12QBrULOmZYND6
 - **AI Setup & Caught Mistakes:** See [`AI_SETUP.md`](./AI_SETUP.md)
 
 ---
